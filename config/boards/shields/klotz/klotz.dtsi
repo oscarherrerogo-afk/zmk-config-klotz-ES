@@ -24,11 +24,8 @@
 		>;
 	};
 
-
 	kscan0: kscan {
 		compatible = "zmk,kscan-gpio-matrix";
-		label = "KSCAN";
-
 		diode-direction = "col2row";
 		row-gpios
 			= <&pro_micro 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
@@ -40,24 +37,23 @@
 
 	left_encoder: encoder_left {
 		compatible = "alps,ec11";
-		label = "LEFT_ENCODER";
 		a-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
 		b-gpios = <&pro_micro 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-		resolution = <4>;
-		//status = "disabled";
+		steps = <80>;
+		status = "okay";
 	};
 
 	right_encoder: encoder_right {
 		compatible = "alps,ec11";
-		label = "RIGHT_ENCODER";
 		a-gpios = <&pro_micro 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
 		b-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-		resolution = <4>;
-		//status = "disabled";
+		steps = <80>;
+		status = "okay";
 	};
 
-	sensors {
+	sensors: sensors {
 		compatible = "zmk,keymap-sensors";
 		sensors = <&left_encoder &right_encoder>;
+		triggers-per-rotation = <20>;
 	};
 };
