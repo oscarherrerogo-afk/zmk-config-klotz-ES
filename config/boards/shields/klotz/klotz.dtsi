@@ -76,7 +76,10 @@
 
 &pwm0 {
 	status = "okay";
+	/delete-property/ ch0-pin;
+	/delete-property/ ch0-inverted;
 	pinctrl-0 = <&pwm0_default>;
 	pinctrl-1 = <&pwm0_sleep>;
 	pinctrl-names = "default", "sleep";
 };
+
