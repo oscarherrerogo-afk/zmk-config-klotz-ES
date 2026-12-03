@@ -143,10 +143,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-&kp ESC    &bt BT_CLR  &kp UP    &kp EQUAL  &kp LBRC  &kp RBRC  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_PLUS
-&kp LSHFT  &kp LEFT    &kp DOWN  &kp RIGHT  &kp LBKT  &kp RBKT  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS
-&kp DEL    &kp PG_UP   &kp CAPS  &kp PG_DN  &kp LPAR  &kp RPAR  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_MULTIPLY
-                                 &trans     &trans    &mo ADJ   &kp KP_N0
+&mt ESC NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5     &kp NUMBER_6  &kp N7         &kp N8           &kp N9         &kp N0
+&kp CAPSLOCK      &kp LEFT      &kp DOWN      &kp UP_ARROW  &kp RIGHT  &kp PLUS      &kp MINUS      &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
+&kp LC(Z)         &kp LC(X)     &kp LC(C)     &kp LC(V)     &none      &none         &none          &none            &none          &none
+                                              &kp TAB       &trans     &mo ADJ       &kp BACKSPACE
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_enc SCRL_UP SCRL_DOWN>;
@@ -171,10 +171,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-&kp EXCL     &kp AT       &kp HASH   &kp DLLR  &kp PRCNT  &kp CARET     &kp AMPS        &kp RA(Y)   &sqsp       &qusp
-&kp RA(Q)    &trans       &kp RA(S)  &trans    &trans     &kp C_MUTE    &kp LS(RA(N4))  &kp RA(N5)  &kp RA(N4)  &kp RA(P)
-&kp RA(F18)  &kp RA(F19)  &trans     &trans    &trans     &kp C_VOL_DN  &kp C_VOL_UP    &kp C_PREV  &kp C_NEXT  &kp BSLH
-                                     &gif      &mo ADJ    &trans        &kp C_PP
+&kp EXCL   &kp AT  &kp HASH   &kp DLLR              &kp PRCNT              &kp CARET     &kp AMPS        &kp RA(Y)   &kp QUESTION  &qusp
+&kp RA(Q)  &trans  &kp RA(S)  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp C_MUTE    &kp LS(RA(N4))  &kp RA(N5)  &kp RA(N4)    &kp RA(P)
+&none      &none   &trans     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp C_VOL_DN  &kp C_VOL_UP    &kp C_PREV  &kp C_NEXT    &kp BSLH
+                              &kp TAB               &mo ADJ                &trans        &kp C_PP
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_enc SCRL_UP SCRL_DOWN>;
