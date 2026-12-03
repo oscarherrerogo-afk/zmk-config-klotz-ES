@@ -171,9 +171,9 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-&kp EXCL   &kp AT  &kp HASH   &kp DLLR              &kp PRCNT              &kp CARET     &kp AMPS        &kp RA(Y)   &kp QUESTION  &qusp
-&kp RA(Q)  &trans  &kp RA(S)  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp C_MUTE    &kp LS(RA(N4))  &kp RA(N5)  &kp RA(N4)    &kp RA(P)
-&none      &none   &trans     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp C_VOL_DN  &kp C_VOL_UP    &kp C_PREV  &kp C_NEXT    &kp BSLH
+&kp EXCL   &kp AT  &kp HASH   &kp DLLR              &kp PRCNT              &kp CARET     &kp AMPS        &kp RA(Y)   &kp LS(MINUS)  &qusp
+&kp RA(Q)  &trans  &kp RA(S)  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp C_MUTE    &kp LS(RA(N4))  &kp RA(N5)  &kp RA(N4)     &kp RA(P)
+&none      &none   &trans     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp C_VOL_DN  &kp C_VOL_UP    &kp C_PREV  &kp C_NEXT     &kp BSLH
                               &kp TAB               &mo ADJ                &trans        &kp C_PP
             >;
 
