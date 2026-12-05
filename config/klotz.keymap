@@ -24,7 +24,7 @@
 
         combo_esc {
             timeout-ms = <50>;
-            key-positions = <0 1>;
+            key-positions = <1 0>;
             bindings = <&kp ESC>;
         };
 
@@ -32,6 +32,16 @@
             timeout-ms = <100>;
             key-positions = <11 12 13>;
             bindings = <&tog TVP1>;
+        };
+
+        numeros {
+            bindings = <&sl 1>;
+            key-positions = <0 1 2 3>;
+        };
+
+        tomapoculo {
+            bindings = <&kp RA(F4)>;
+            key-positions = <29 28 18 19>;
         };
     };
 
@@ -71,6 +81,7 @@
             compatible = "zmk,behavior-sensor-rotate-var";
             #sensor-binding-cells = <2>;
             bindings = <&msc>, <&msc>;
+
             tap-ms = <20>;
         };
     };
@@ -81,9 +92,9 @@
         base_layer {
             label = "BASE";
             bindings = <
-&kp PERIOD  &kp COMMA   &kp SEMI     &kp P        &kp Y          &kp F        &kp G        &kp C        &kp H       &kp L
-&mt LGUI A  &mt LALT O  &mt LCTRL E  &mt LSHFT U  &kp I          &kp D        &mt RSHFT R  &mt RCTRL T  &mt RALT N  &mt RGUI S
-&kp SQT     &kp Q       &kp J        &kp K        &kp X          &kp B        &kp M        &kp W        &kp V       &kp Z
+&kp Q       &kp W       &kp E        &kp R        &kp T          &kp Y        &kp U        &kp I        &kp O       &kp P
+&mt LGUI A  &mt LALT S  &mt LCTRL D  &mt LSHFT F  &kp G          &kp H        &mt RSHFT J  &mt RCTRL K  &mt RALT L  &mt RGUI SEMI
+&kp Z       &kp X       &kp C        &kp V        &kp B          &kp N        &kp M        &kp COMMA    &kp PERIOD  &kp TILDE
                                      &kp TAB      &lt NAV SPACE  &lt SYM RET  &kp BSPC
             >;
 
@@ -93,10 +104,10 @@
         nav_layer {
             label = "NAVI";
             bindings = <
-&mt ESC NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5     &kp NUMBER_6  &kp N7         &kp N8           &kp N9         &kp N0
-&kp CAPSLOCK      &kp LEFT      &kp DOWN      &kp UP_ARROW  &kp RIGHT  &kp PLUS      &kp MINUS      &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
-&kp LC(Z)         &kp LC(X)     &kp LC(C)     &kp LC(V)     &none      &none         &none          &none            &none          &none
-                                              &kp TAB       &trans     &mo ADJ       &kp BACKSPACE
+&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5     &kp NUMBER_6  &kp N7         &kp N8           &kp N9         &kp N0
+&kp CAPSLOCK  &kp LEFT      &kp DOWN      &kp UP_ARROW  &kp RIGHT  &kp PLUS      &kp MINUS      &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
+&kp LC(Z)     &kp LC(X)     &kp LC(C)     &kp LC(V)     &none      &none         &none          &none            &none          &none
+                                          &kp TAB       &trans     &mo ADJ       &kp BACKSPACE
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_enc SCRL_UP SCRL_DOWN>;
@@ -119,7 +130,7 @@
             bindings = <
 &sys_reset   &bt BT_CLR  &out OUT_TOG  &trans  &trans  &trans  &kp F7  &kp F8  &kp F9  &kp F12
 &bootloader  &bt BT_NXT  &trans        &trans  &trans  &trans  &kp F4  &kp F5  &kp F6  &kp F11
-&trans       &bt BT_PRV  &trans        &trans  &trans  &trans  &kp F1  &kp F2  &kp F3  &kp F10
+&tog 4       &bt BT_PRV  &trans        &trans  &trans  &trans  &kp F1  &kp F2  &kp F3  &kp F10
                                        &trans  &trans  &trans  &trans
             >;
 
@@ -129,11 +140,15 @@
         tvp1_layer {
             label = "TVP";
             bindings = <
-&kp TAB     &kp I      &kp LC(LALT)  &kp O        &kp LC(F20)  &none  &none  &none  &none  &none
-&lt TVP2 L  &kp LEFT   &kp LALT      &kp RIGHT    &kp SPACE    &none  &none  &none  &none  &none
-&kp LSHFT   &kp LC(C)  &kp BSPC      &kp LC(V)    &kp LC(F19)  &none  &none  &none  &none  &none
-                                     &kp LC(F14)  &kp LC(F13)  &none  &none
+&kp Q  &kp W  &kp E  &kp R    &kp T      &none  &none  &none  &none  &none
+&kp A  &kp S  &kp D  &kp F    &kp G      &none  &none  &none  &none  &none
+&kp Z  &kp X  &kp C  &kp V    &kp B      &none  &none  &none  &none  &none
+                     &kp TAB  &kp SPACE  &none  &none
             >;
+
+            sensor-bindings =
+                <&inc_dec_kp C_VOLUME_UP C_VOL_DN>,
+                <&msc_enc SCRL_UP SCRL_DOWN>;
         };
 
         tvp2_layer {
@@ -144,6 +159,10 @@
 &kp J        &kp LS(C)     &kp LC(F16)   &kp LS(V)      &kp LC(F15)  &trans  &trans  &trans  &trans  &trans
                                          &kp LC(F12)    &kp LC(F11)  &trans  &trans
             >;
+
+            sensor-bindings =
+                <&inc_dec_kp C_VOLUME_UP C_VOL_DN>,
+                <&msc_enc SCRL_UP SCRL_DOWN>;
         };
     };
 };
